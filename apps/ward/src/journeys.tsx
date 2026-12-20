@@ -16,7 +16,7 @@ export const JOURNEY_STAGES = [
 export type JourneyStage = (typeof JOURNEY_STAGES)[number];
 const ENDING: JourneyStage[] = ["declined", "cancelled"];
 const NEEDS_START: JourneyStage[] = ["started", "extended", "completed"];
-const OWNERS = { nest: "Nest", partner: "Partner", candidate: "Candidate" } as const;
+const OWNERS = { nest: "Outvision Jobs", partner: "Partner", candidate: "Candidate" } as const;
 type Owner = keyof typeof OWNERS;
 
 type OverviewRow = {

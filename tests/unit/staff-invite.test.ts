@@ -45,13 +45,13 @@ describe("bearerToken", () => {
 describe("staff_invitation email", () => {
   it("names the agency, role and inviter, links to ward's sign-in and holds no token", () => {
     const email = renderTemplate("staff_invitation", {
-      organization_name: "Nest Health Staff",
+      organization_name: "Outvision Jobs",
       role: "admin",
       inviter_name: "Avery <Admin>",
       expires_at: "2026-11-12T16:00:00Z",
     }, DEFAULT_PORTAL_URLS);
-    expect(email.subject).toBe("You're invited to Nest Health Staff on Ward");
-    expect(email.text).toContain("Avery <Admin> has invited you to join Nest Health Staff in Ward, its recruiting workspace, as an admin.");
+    expect(email.subject).toBe("You're invited to Outvision Jobs on Ward");
+    expect(email.text).toContain("Avery <Admin> has invited you to join Outvision Jobs in Ward, its recruiting workspace, as an admin.");
     expect(email.text).toContain("The invitation expires on November 12, 2026.");
     expect(email.text.trimEnd().endsWith("https://ward.nesthealthstaff.com/")).toBe(true);
     expect(email.html).toContain("Avery &lt;Admin&gt;");
@@ -61,7 +61,7 @@ describe("staff_invitation email", () => {
 
   it("reads as a plain invitation when the inviter and expiry are missing", () => {
     const email = renderTemplate("staff_invitation", { role: "recruiter" }, DEFAULT_PORTAL_URLS);
-    expect(email.text).toMatch(/^You've been invited to join Nest Health Staff in Ward, its recruiting workspace, as a recruiter\./);
+    expect(email.text).toMatch(/^You've been invited to join Outvision Jobs in Ward, its recruiting workspace, as a recruiter\./);
     expect(email.text).not.toContain("expires");
   });
 });

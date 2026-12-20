@@ -9,7 +9,7 @@ function row(overrides: Partial<OutboxRow> = {}): OutboxRow {
     id: "11111111-1111-1111-1111-111111111111",
     template: "clinician_inquiry_confirmation",
     recipient: "clinician@example.com",
-    template_data: { organization_name: "Nest Health Staff" },
+    template_data: { organization_name: "Outvision Jobs" },
     attempts: 1,
     ...overrides,
   };
@@ -98,10 +98,10 @@ describe("templates", () => {
   it("confirms an application with the job title and no promise of placement", () => {
     const email = renderTemplate(
       "job_application_confirmation",
-      { organization_name: "Nest Health Staff", job_title: "Travel RN, Telemetry" },
+      { organization_name: "Outvision Jobs", job_title: "Travel RN, Telemetry" },
       DEFAULT_PORTAL_URLS,
     );
-    expect(email.subject).toBe("We received your application — Nest Health Staff");
+    expect(email.subject).toBe("We received your application — Outvision Jobs");
     expect(email.text).toContain("Thank you for applying for Travel RN, Telemetry.");
     expect(email.text).toContain("not a job offer or a guarantee of placement");
     expect(renderTemplate("job_application_confirmation", {}, DEFAULT_PORTAL_URLS).text).toContain("applying for the job you chose");

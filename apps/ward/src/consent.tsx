@@ -74,10 +74,10 @@ export function ConsentPage() {
               </div>
             ) : (
               <p role="status" className="signin-notice">
-                {consent.status === "granted" && <><strong>Thank you.</strong> Your approval is recorded. Your Nest recruiter will be in touch.</>}
+                {consent.status === "granted" && <><strong>Thank you.</strong> Your approval is recorded. Your Outvision Jobs recruiter will be in touch.</>}
                 {consent.status === "declined" && <><strong>Understood.</strong> We won't submit you for this opening.</>}
-                {consent.status === "expired" && <>This request has expired. Ask your Nest recruiter for a new link.</>}
-                {consent.status === "revoked" && <>This request was replaced or cancelled. Use the newest email from Nest, or ask your recruiter.</>}
+                {consent.status === "expired" && <>This request has expired. Ask your Outvision Jobs recruiter for a new link.</>}
+                {consent.status === "revoked" && <>This request was replaced or cancelled. Use the newest email from Outvision Jobs, or ask your recruiter.</>}
               </p>
             )}
           </>

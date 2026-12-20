@@ -42,33 +42,33 @@ export function renderTemplate(
   data: TemplateData,
   portals: PortalUrls,
 ): RenderedEmail {
-  const agency = str(data, "organization_name", "Nest Health Staff");
+  const agency = str(data, "organization_name", "Outvision Jobs").replace(/^Nest Health Staff$/, "Outvision Jobs");
 
   switch (template) {
     case "clinician_inquiry_confirmation": {
       const lines = [
-        "Thank you for joining the Nest Health Staff interest list.",
+        "Thank you for joining the Outvision Jobs interest list.",
         `The ${agency} team has received your details and will follow up as opportunities and services develop.`,
         "Joining the interest list is not an application, job offer, or guarantee of placement.",
         "Please don't reply with patient information or credential documents.",
       ];
       return {
-        subject: "We received your interest — Nest Health Staff",
+        subject: "We received your interest — Outvision Jobs",
         text: `${lines.join("\n\n")}\n\n${portals.publicSite}`,
-        html: layout(lines, { href: portals.publicSite, label: "Visit Nest Health Staff" }),
+        html: layout(lines, { href: portals.publicSite, label: "Visit Outvision Jobs" }),
       };
     }
 
     case "facility_inquiry_confirmation": {
       const lines = [
-        "Thank you for contacting Nest Health Staff about your staffing needs.",
+        "Thank you for contacting Outvision Jobs about your staffing needs.",
         `The ${agency} team has received your request and will be in touch to start the conversation.`,
         "Please don't include patient information in replies.",
       ];
       return {
-        subject: "We received your staffing inquiry — Nest Health Staff",
+        subject: "We received your staffing inquiry — Outvision Jobs",
         text: `${lines.join("\n\n")}\n\n${portals.publicSite}`,
-        html: layout(lines, { href: portals.publicSite, label: "Visit Nest Health Staff" }),
+        html: layout(lines, { href: portals.publicSite, label: "Visit Outvision Jobs" }),
       };
     }
 
@@ -98,9 +98,9 @@ export function renderTemplate(
         "Please don't reply with patient information or credential documents.",
       ];
       return {
-        subject: "We received your application — Nest Health Staff",
+        subject: "We received your application — Outvision Jobs",
         text: `${lines.join("\n\n")}\n\n${portals.publicSite}`,
-        html: layout(lines, { href: portals.publicSite, label: "Visit Nest Health Staff" }),
+        html: layout(lines, { href: portals.publicSite, label: "Visit Outvision Jobs" }),
       };
     }
 

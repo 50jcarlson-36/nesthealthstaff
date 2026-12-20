@@ -1,4 +1,4 @@
-// Nest's opportunity score on a job, and the openings that fit a clinician
+// Outvision Jobs's opportunity score on a job, and the openings that fit a clinician
 // inquiry. Scores and reasons are computed in the database
 // (opportunity_scores, matching_openings); this only shows them.
 

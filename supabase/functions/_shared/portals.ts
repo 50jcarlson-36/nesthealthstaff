@@ -17,7 +17,7 @@ export type PortalUrls = {
 };
 
 export const DEFAULT_PORTAL_URLS: PortalUrls = {
-  publicSite: "https://nesthealthstaff.com",
+  publicSite: "https://jobs.outvision.com",
   clinicianPortal: "https://staff.nesthealthstaff.com",
   facilityPortal: "https://employers.nesthealthstaff.com",
   adminPortal: "https://ward.nesthealthstaff.com",

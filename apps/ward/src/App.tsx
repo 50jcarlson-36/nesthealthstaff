@@ -108,21 +108,21 @@ function SignIn() {
       <section className="auth-story" aria-label="About Ward">
         <Brand />
         <div className="auth-story-copy">
-          <p className="eyebrow">GOOD PEOPLE. GREAT POSSIBILITIES.</p>
-          <h1>Care starts with<br />a connection.</h1>
-          <p>Your people, your opportunities, and every next step. Together in Ward.</p>
+          <p className="eyebrow">OUTVISION JOBS  /  RECRUITING</p>
+          <h1>Nurse recruiting,<br />from first contact<br />to placement.</h1>
+          <p>Review inquiries, manage openings and follow up with nurses and hiring teams.</p>
           <div className="connection-art" aria-hidden="true">
             <div className="orbit orbit-one" /><div className="orbit orbit-two" />
             <div className="art-center"><svg viewBox="0 0 48 48"><path d="M24 36S7 26 7 16a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 10-17 20-17 20Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M13 23h7l3-7 4 13 3-6h6" fill="none" stroke="currentColor" strokeWidth="2"/></svg></div>
             <div className="art-chip chip-people"><span className="chip-icon">◎</span><div><strong>People first</strong><small>Every conversation matters</small></div></div>
-            <div className="art-chip chip-opportunity"><span className="chip-icon">↗</span><div><strong>Next chapters</strong><small>Make room for possibility</small></div></div>
+            <div className="art-chip chip-opportunity"><span className="chip-icon">↗</span><div><strong>Open roles</strong><small>Review staffing needs</small></div></div>
             <span className="art-dot dot-one" /><span className="art-dot dot-two" />
           </div>
         </div>
-        <p className="auth-story-footer">A new assignment. A place to belong.</p>
+        <p className="auth-story-footer">Travel nursing that fits your life.</p>
       </section>
       <section className="auth-panel" aria-label="Sign in to Ward">
-        <div className="auth-panel-top"><span className="ward-wordmark">ward<span> by Nest</span></span><span className="private-badge">● Staff workspace</span></div>
+        <div className="auth-panel-top"><span className="ward-wordmark">ward<span> by Outvision Jobs</span></span><span className="private-badge">● Staff workspace</span></div>
         <form className="signin" onSubmit={submit}>
           <span className="signin-symbol" aria-hidden="true">↗</span>
           <p className="eyebrow">WELCOME TO WARD</p>
@@ -133,7 +133,7 @@ function SignIn() {
           ) : (
             <div className="signin-fields">
               <label htmlFor="email">Work email</label>
-              <input id="email" type="email" autoComplete="email" placeholder="you@nesthealthstaff.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input id="email" type="email" autoComplete="email" placeholder="you@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
               <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : <>Email me a sign-in link <span aria-hidden="true">↗</span></>}</button>
               {state === "error" && <p role="alert" className="error">Couldn't send the link. Try again in a minute.</p>}
               <p className="signin-help">No password to remember. Just a link to your inbox.</p>
@@ -141,7 +141,7 @@ function SignIn() {
           )}
           <div className="signin-support"><span>Need access to Ward?</span><p>Ask your team administrator for an invitation.</p></div>
         </form>
-        <footer className="auth-panel-footer"><span>© {new Date().getFullYear()} Nest Staffing, LLC</span><a href="https://nesthealthstaff.com">Visit Nest website ↗</a></footer>
+        <footer className="auth-panel-footer"><span>© {new Date().getFullYear()} Outvision Jobs</span><a href="https://jobs.outvision.com">Visit Outvision Jobs website ↗</a></footer>
       </section>
     </main>
   );
@@ -220,10 +220,10 @@ function StaffGate({ session, path, navigate }: { session: Session; path: string
           <Link to="/partners" navigate={navigate}><span aria-current={section === "partners" ? "page" : undefined}>◇ <b>Partners</b><i>↗</i></span></Link>
           {adminOf.length > 0 && <Link to="/team" navigate={navigate}><span aria-current={section === "team" ? "page" : undefined}>◎ <b>Team</b><i>↗</i></span></Link>}
         </nav>
-        <div className="sidebar-note"><p className="eyebrow">A PLACE TO BELONG</p><p>Every next chapter starts with a conversation.</p><a href="https://nesthealthstaff.com" target="_blank" rel="noreferrer">Visit Nest website ↗</a></div>
+        <div className="sidebar-note"><p className="eyebrow">OUTVISION JOBS</p><p>Review openings and staffing requests.</p><a href="https://jobs.outvision.com" target="_blank" rel="noreferrer">Visit Outvision Jobs website ↗</a></div>
         <div className="account"><strong>{memberships.map(m=>label(m.role)).join(", ")}</strong><span>{session.user.email}</span><button className="link" onClick={signOut}>Sign out ↗</button></div>
       </aside>
-      <div className="workspace-body"><header className="topbar"><span>Nest Health Staff <span className="breadcrumb">/ {section === "jobs" ? "Opportunities" : section === "team" ? "Team" : section === "partners" ? "Partners" : section === "journeys" ? "Journeys" : section === "next" ? "Next assignments" : "Inquiries"}</span></span><span className="private-badge">● Private workspace</span></header>
+      <div className="workspace-body"><header className="topbar"><span>Outvision Jobs <span className="breadcrumb">/ {section === "jobs" ? "Opportunities" : section === "team" ? "Team" : section === "partners" ? "Partners" : section === "journeys" ? "Journeys" : section === "next" ? "Next assignments" : "Inquiries"}</span></span><span className="private-badge">● Private workspace</span></header>
       <main className="page" id="workspace">
         {inquiryMatch ? (
           <InquiryDetail id={inquiryMatch[1]} navigate={navigate} staff={staff} />
@@ -292,7 +292,7 @@ function InquiryList({ navigate, staff, userId }: { navigate: (to: string) => vo
   const shown = rows?.filter(r => [r.full_name,r.specialty,r.organization_name,r.preferred_location].some(v=>v?.toLowerCase().includes(search.toLowerCase())));
   return (
     <section>
-      <div className="page-intro"><div><p className="eyebrow">PEOPLE FIRST. EVERY STEP.</p><h1>Your next connection starts here.</h1><p className="muted">A little care today. A better next chapter tomorrow.</p></div></div>
+      <div className="page-intro"><div><p className="eyebrow">PEOPLE FIRST. EVERY STEP.</p><h1>Recruiting inbox</h1><p className="muted">Review new inquiries and assign follow-ups.</p></div></div>
       <div className="metric-grid">{[["In this view",rows?.length],["New conversations",rows?.filter(r=>r.stage==="new").length],["Assigned to you",rows?.filter(r=>r.assigned_recruiter_id===userId).length],["Ready for an owner",rows?.filter(r=>!r.assigned_recruiter_id).length]].map(([title,value])=><div className="metric" key={title}><span>{title}</span><strong>{value ?? "—"}</strong><small>Current filters · latest 50 inquiries</small></div>)}</div>
       <div className="section-heading"><div><h2>Inquiry inbox</h2><p className="muted">Nurses and facilities, together in one place.</p></div><span className="stage">{shown?.length ?? "—"} in view</span></div>
       <div className="toolbar">
@@ -326,7 +326,7 @@ function InquiryList({ navigate, staff, userId }: { navigate: (to: string) => vo
       </div>
       {error && <p role="alert" className="error">{error}</p>}
       {!rows && !error && <p className="muted">Loading…</p>}
-      {shown && shown.length === 0 && <EmptyState title="Room for the next chapter." description="New nurse and facility inquiries will appear here. Try another filter or open the public inquiry form."><button onClick={()=>{setStage("all");setType("all");setOwner("anyone");setSearch("")}}>View all inquiries</button><a href="https://nesthealthstaff.com/#connect" target="_blank" rel="noreferrer">Open inquiry form ↗</a></EmptyState>}
+      {shown && shown.length === 0 && <EmptyState title="No matching inquiries." description="New nurse and facility inquiries will appear here. Try another filter or open the public inquiry form."><button onClick={()=>{setStage("all");setType("all");setOwner("anyone");setSearch("")}}>View all inquiries</button><a href="https://jobs.outvision.com/#connect" target="_blank" rel="noreferrer">Open inquiry form ↗</a></EmptyState>}
       {shown && shown.length > 0 && (
         <table>
           <thead>

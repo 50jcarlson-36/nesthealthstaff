@@ -39,7 +39,7 @@ export function TravelCard({ job, location, terms, save }: { job: Job; location:
         <PerDiem job={job} location={location} terms={terms} />
 
         <h3>Housing near the facility</h3>
-        <p className="muted hint">Furnished, month-to-month searches for {job.city}, {job.state}. These sites don't share data with Nest: they open in a new tab.</p>
+        <p className="muted hint">Furnished, month-to-month searches for {job.city}, {job.state}. These sites don't share data with Outvision Jobs: they open in a new tab.</p>
         <p className="links">{housingLinks(place).map((l) => <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer">{l.name} ↗</a>)}</p>
 
         <h3>Maps and commute</h3>

@@ -1,5 +1,5 @@
 // Partner agencies, the partner terms on an opening, and the consent and
-// submission controls on each application. Nest submits candidates to a
+// submission controls on each application. Outvision Jobs submits candidates to a
 // partner's openings only with the candidate's approval, and records each
 // submission for attribution.
 
@@ -147,7 +147,7 @@ export function PartnerList({ navigate, memberships }: { navigate: Navigate; mem
       {adding && adminOrg && <PartnerForm initial={EMPTY_PARTNER} submitLabel="Add partner" onSubmit={create} onCancel={() => setAdding(false)} />}
       {error && <p role="alert" className="error">{error}</p>}
       {!rows && !error && <p className="muted">Loading…</p>}
-      {rows && rows.length === 0 && !adding && <p className="muted">No partners yet.{adminOrg ? " Add one when an agency agrees to work with Nest." : ""}</p>}
+      {rows && rows.length === 0 && !adding && <p className="muted">No partners yet.{adminOrg ? " Add one when an agency agrees to work with Outvision Jobs." : ""}</p>}
       {rows && rows.length > 0 && (
         <table>
           <thead><tr><th>Partner</th><th>Status</th><th>Advertising</th><th>Attribution</th><th>Transfer</th></tr></thead>
@@ -304,7 +304,7 @@ export function JobTermsCard({ job, terms, partners, save }: { job: Job; terms: 
     ["Housing stipend / week", t.housing_stipend_weekly_cents], ["Meals stipend / week", t.meals_stipend_weekly_cents],
     ["Sign-on bonus", t.sign_on_bonus_cents], ["Completion bonus", t.completion_bonus_cents],
     ["Extension bonus", t.extension_bonus_cents], ["Referral bonus", t.referral_bonus_cents],
-    ["Nest incentive", t.nest_incentive_cents],
+    ["Outvision Jobs incentive", t.nest_incentive_cents],
   ];
 
   if (editing) {
@@ -401,7 +401,7 @@ function JobTermsForm({ job, initial, partners, save, onDone }: { job: Job; init
         {amount("completion_bonus_cents", "Completion bonus")}
         {amount("extension_bonus_cents", "Extension bonus")}
         {amount("referral_bonus_cents", "Referral bonus")}
-        {amount("nest_incentive_cents", "Nest incentive")}
+        {amount("nest_incentive_cents", "Outvision Jobs incentive")}
         <div className="field wide"><label htmlFor="terms-incentive-notes">Incentive notes</label><textarea id="terms-incentive-notes" rows={2} maxLength={2000} value={v.incentive_notes ?? ""} onChange={(e) => set("incentive_notes", optional(e.target.value))} /></div>
       </div>
       <p className="muted hint">Pay and incentives stay internal. Only the strike label appears on the public job board.</p>
